@@ -1,0 +1,24 @@
+name: Store integration
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build --wait
+      - run: curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8080/api/products
+      - run: docker compose exec -T redis redis-cli EXISTS forma:products:v1 | grep -q 1
+      - run: python3 tests/shop.py
+      - run: |
+          for i in {1..30}; do
+            if docker compose logs worker | grep 'Simulated pickup'; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down

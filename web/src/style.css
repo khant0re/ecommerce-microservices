@@ -1,0 +1,432 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    16px Arial,
+    sans-serif;
+  color: #21211f;
+  background: #faf9f6;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+button,
+.line,
+.nav,
+nav,
+.tools,
+.filters,
+label,
+.item,
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:hover {
+  color: #d95123;
+}
+.wrap {
+  max-width: 1370px;
+  width: 90%;
+  margin: auto;
+}
+.nav,
+.line,
+.primary {
+  justify-content: space-between;
+}
+.nav {
+  height: 88px;
+}
+.logo {
+  font-weight: 700;
+  font-size: 34px;
+  letter-spacing: -2px;
+  gap: 7px;
+}
+.logo svg {
+  color: #f56030;
+}
+nav {
+  gap: 32px;
+  font-size: 15px;
+}
+.tools {
+  gap: 24px;
+}
+.tools svg {
+  width: 21px;
+  stroke-width: 1.8;
+}
+.bag {
+  font-size: 14px;
+  gap: 9px;
+}
+.bag b {
+  border-radius: 50%;
+  background: #222;
+  color: white;
+  width: 23px;
+  line-height: 23px;
+  font-size: 12px;
+}
+section {
+  display: grid;
+  grid-template-columns: 43% 57%;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #f0eae0;
+}
+.intro {
+  padding: 9% 11%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+small {
+  font-size: 14px;
+  color: #686761;
+}
+.intro small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #25231e;
+  letter-spacing: 1.8px;
+}
+.intro i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fd6129;
+}
+h1 {
+  font-size: clamp(60px, 6.3vw, 100px);
+  letter-spacing: -0.07em;
+  line-height: 0.96;
+  margin: 6% 0 10%;
+}
+.primary,
+.round {
+  background: #20201e;
+  color: white;
+  border-radius: 50px;
+  padding: 16px 24px;
+  gap: 26px;
+  font-size: 15px;
+}
+.primary:hover,
+.round:hover {
+  color: white;
+  background: #d95228;
+}
+.photo {
+  position: relative;
+}
+.photo img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+  position: absolute;
+}
+.photo span {
+  position: absolute;
+  bottom: 6%;
+  right: 5%;
+  background: #ffffffde;
+  border-radius: 40px;
+  padding: 10px 17px;
+  font-size: 14px;
+}
+main {
+  padding-top: 55px;
+  min-height: 400px;
+}
+h2 {
+  margin: 0;
+  font-size: 44px;
+  letter-spacing: -2px;
+}
+label {
+  position: relative;
+}
+select {
+  appearance: none;
+  padding: 10px 24px 10px 0;
+  font-size: 15px;
+}
+label svg {
+  position: absolute;
+  right: 0;
+  pointer-events: none;
+}
+.filters {
+  margin: 24px 0;
+  gap: 8px;
+  overflow: auto;
+}
+.filters button {
+  padding: 11px 21px;
+  border-radius: 32px;
+  font-size: 14px;
+  background: #eeede9;
+}
+.filters .on {
+  background: #222;
+  color: white;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 42px 22px;
+}
+article {
+  position: relative;
+}
+.product {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 1.16;
+}
+.product img {
+  width: 100%;
+  transition: transform 0.4s;
+}
+.product:hover img {
+  transform: scale(1.04);
+}
+.like {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #fffc;
+  border-radius: 50%;
+  padding: 10px;
+}
+.round {
+  padding: 12px;
+}
+article .line {
+  margin: 18px 3px 0;
+}
+h3 {
+  margin: 7px 0;
+  font-size: 23px;
+  letter-spacing: -0.8px;
+}
+footer {
+  margin: 60px 0 30px;
+  border-top: 1px solid #ddd;
+  padding-top: 24px;
+  font-size: 14px;
+  color: #666;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  background: #17161373;
+  z-index: 3;
+}
+aside {
+  background: #faf9f6;
+  width: min(455px, 100%);
+  padding: 32px;
+  overflow: auto;
+}
+aside h2 {
+  font-size: 32px;
+}
+aside > .line {
+  margin-bottom: 30px;
+}
+aside > img {
+  width: 100%;
+  border-radius: 20px;
+}
+aside .primary {
+  margin: 26px 0;
+  width: 100%;
+}
+p {
+  color: #595954;
+  line-height: 1.5;
+}
+.item {
+  padding: 16px 0;
+  border-bottom: 1px solid #ddd;
+}
+.item img {
+  width: 70px;
+  border-radius: 14px;
+}
+.qty {
+  margin-left: auto;
+}
+.item p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+aside h3 {
+  margin-top: 26px;
+}
+input {
+  border: 1px solid #ccc;
+  border-radius: 15px;
+  padding: 16px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+hr {
+  border: 0;
+  border-bottom: 1px solid #ddd;
+}
+[role="alert"] {
+  color: #a33;
+}
+@media (max-width: 900px) {
+  nav,
+  .bag span {
+    display: none;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .intro {
+    padding: 30px 22px;
+  }
+  h1 {
+    font-size: 6.8vw;
+  }
+  .primary {
+    gap: 8px;
+    padding: 14px 18px;
+  }
+  .tools {
+    gap: 16px;
+  }
+}
+@media (max-width: 620px) {
+  .nav {
+    height: 68px;
+  }
+  .logo {
+    font-size: 25px;
+  }
+  .logo svg {
+    width: 25px;
+  }
+  .tools {
+    gap: 13px;
+  }
+  .tools svg {
+    width: 19px;
+  }
+  section {
+    display: flex;
+    flex-direction: column-reverse;
+    border-radius: 18px;
+  }
+  .photo {
+    height: 55vw;
+  }
+  .intro {
+    padding: 23px;
+  }
+  .intro small {
+    font-size: 10px;
+  }
+  h1 {
+    font-size: 11vw;
+    margin: 14px 0 19px;
+  }
+  h1 br {
+    display: none;
+  }
+  h1 br:after {
+    content: " ";
+  }
+  h1 {
+    word-spacing: 0;
+  }
+  main {
+    padding-top: 30px;
+  }
+  h2 {
+    font-size: 29px;
+  }
+  select {
+    font-size: 13px;
+  }
+  .filters {
+    margin: 14px 0;
+    gap: 6px;
+  }
+  .filters button {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .grid {
+    gap: 25px 10px;
+  }
+  .product {
+    aspect-ratio: 1;
+    border-radius: 13px;
+  }
+  .like {
+    top: 6px;
+    right: 6px;
+    padding: 6px;
+  }
+  .like svg {
+    width: 15px;
+    height: 15px;
+  }
+  .round {
+    padding: 7px;
+  }
+  .round svg {
+    width: 17px;
+    height: 17px;
+  }
+  article .line {
+    gap: 0;
+    margin: 10px 0 0;
+    align-items: flex-end;
+    font-size: 14px;
+  }
+  article small {
+    font-size: 11px;
+  }
+  h3 {
+    font-size: 18px;
+  }
+  aside {
+    padding: 22px;
+  }
+  .photo span {
+    font-size: 12px;
+  }
+}

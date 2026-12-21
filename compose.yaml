@@ -1,0 +1,65 @@
+x-service: &java
+  build: ./server
+  healthcheck:
+    test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/8080"]
+    interval: 4s
+    timeout: 3s
+    retries: 40
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: forma
+      POSTGRES_USER: forma
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-forma_demo_only}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "forma"]
+      interval: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+  catalog:
+    <<: *java
+    environment:
+      ROLE: catalog
+    depends_on: [redis]
+  checkout:
+    <<: *java
+    environment:
+      ROLE: checkout
+      DB_PASSWORD: ${DB_PASSWORD:-forma_demo_only}
+    depends_on:
+      db: {condition: service_healthy}
+      catalog: {condition: service_healthy}
+      kafka: {condition: service_started}
+  worker:
+    <<: *java
+    environment:
+      ROLE: worker
+    depends_on: [kafka]
+  web:
+    build: ./web
+    ports: ["127.0.0.1:8080:80"]
+    depends_on:
+      catalog: {condition: service_healthy}
+      checkout: {condition: service_healthy}
+volumes:
+  data:
